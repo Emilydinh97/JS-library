@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taste It</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/css/glide.core.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/css/glide.theme.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; background:#fffaf3; color:#222; }
+    a { color:#d97706; text-decoration:none; }
+    .container { width: 92%; max-width: 1000px; margin: 0 auto; }
+
+    header { position: sticky; top: 0; background:#fff; border-bottom:1px solid #ffe8b3; z-index:10; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:12px 0; }
+    .brand { font-weight: 800; color:#d97706; }
+    .nav-links a { margin-left:12px; font-weight:600; }
+
+    section { padding: 32px 0; }
+    h1, h2 { margin: 0 0 10px; }
+    p.note { margin: 0 0 16px; color:#666; font-size:14px; }
+
+    .hero { background:#fff3c4; padding:18px; border-radius:10px; }
+    .btn { display:inline-block; padding:10px 14px; background:#d97706; color:#fff; border-radius:999px; font-weight:700; }
+
+    .glide { border-radius:10px; overflow:hidden; }
+    .glide__slide { position:relative; }
+    .caption { position:absolute; left:0; right:0; bottom:0; padding:8px 10px; color:#fff; background:rgba(0,0,0,.45); font-weight:700; }
+
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    @media (min-width:700px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+    .card img { display:block; width:100%; border-radius:8px; }
+
+    #map { height: 360px; border-radius:10px; }
+
+    footer { padding: 30px 0 50px; color:#555; font-size:14px; }
+    ul.libs { padding-left:18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Taste It</div>
+      <nav class="nav-links">
+        <a href="#dishes">Dishes</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#map-section">Map</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:18px;">
+    <section class="hero" data-aos="fade-up">
+      <h1>Travel Through Taste</h1>
+      <p>Simple page that shows food from around the world.</p>
+      <a class="btn" href="#dishes">See Dishes</a>
+    </section>
+
+    <section id="dishes">
+      <h2 data-aos="fade-right">Signature Dishes</h2>
+      <p class="note">Swipe or use arrows. Library: Glide.js</p>
+
+      <div class="glide" data-aos="fade-up">
+        <div class="glide__track" data-glide-el="track">
+          <ul class="glide__slides">
+            <li class="glide__slide">
+              <img src="https://www.halfbakedharvest.com/wp-content/uploads/2021/01/30-Minute-Spicy-Miso-Chicken-Katsu-Ramen-1.jpg" alt="A hot bowl of ramen in Tokyo">
+              <div class="caption">Tokyo Ramen</div>
+            </li>
+            <li class="glide__slide">
+              <img src="https://www.onesarcasticbaker.com/wp-content/uploads/2023/04/chou-a-la-creme.jpg" alt="French pastry on a plate in Paris">
+              <div class="caption">Paris Pastry</div>
+            </li>
+            <li class="glide__slide">
+              <img src="https://carmyy.com/wp-content/uploads/2023/04/ground-beef-tacos-5.jpg" alt="Tacos with lime and cilantro in Mexico City">
+              <div class="caption">Mexico City Tacos</div>
+            </li>
+          </ul>
+        </div>
+        <div class="glide__arrows" data-glide-el="controls">
+          <button class="glide__arrow glide__arrow--left" data-glide-dir="<" aria-label="Previous slide">◀</button>
+          <button class="glide__arrow glide__arrow--right" data-glide-dir=">" aria-label="Next slide">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 data-aos="fade-right">Food Gallery</h2>
+      <p class="note">Click an image to open fullscreen. Library: Lightbox2</p>
+
+      <div class="grid" data-aos="fade-up">
+        <a class="card" href="https://lindseyeatsla.com/wp-content/uploads/2021/11/LindseyEats_Spicy_Garlic_Noodles-3.jpg" data-lightbox="food" data-title="Spicy noodles"><img src="https://lindseyeatsla.com/wp-content/uploads/2021/11/LindseyEats_Spicy_Garlic_Noodles-3.jpg" alt="Spicy noodles"></a>
+        <a class="card" href="https://thewelltoronto.com/wp-content/uploads/2023/07/Rens-Sushi.jpeg" data-lightbox="food" data-title="Sushi assortment"><img src="https://thewelltoronto.com/wp-content/uploads/2023/07/Rens-Sushi.jpeg" alt="Sushi assortment"></a>
+        <a class="card" href="https://images.ctfassets.net/j8tkpy1gjhi5/5OvVmigx6VIUsyoKz1EHUs/b8173b7dcfbd6da341ce11bcebfa86ea/Salami-pizza-hero.jpg" data-lightbox="food" data-title="Cheesy pizza"><img src="https://images.ctfassets.net/j8tkpy1gjhi5/5OvVmigx6VIUsyoKz1EHUs/b8173b7dcfbd6da341ce11bcebfa86ea/Salami-pizza-hero.jpg" alt="Cheesy pizza"></a>
+        <a class="card" href="https://www.theflavorbender.com/wp-content/uploads/2020/05/French-Croissants-SM-2363.jpg" data-lightbox="food" data-title="Butter croissant"><img src="https://www.theflavorbender.com/wp-content/uploads/2020/05/French-Croissants-SM-2363.jpg" alt="Butter croissant"></a>
+      </div>
+    </section>
+
+
+    <section id="map-section">
+      <h2 data-aos="fade-right">Taste Map</h2>
+      <p class="note">Pan and zoom. Library: Leaflet</p>
+      <div id="map" data-aos="zoom-in"></div>
+    </section>
+
+    <section>
+      <h2>Libraries Used</h2>
+      <ul class="libs">
+        <li><strong>AOS</strong> — Animate on Scroll</li>
+        <li><strong>Glide.js</strong> — Carousel</li>
+        <li><strong>Lightbox2</strong> — Fullscreen image viewer</li>
+        <li><strong>Leaflet</strong> — Interactive map</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Made with HTML, CSS, and a little JS. 👍</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/glide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  
+  <script>
+
+    AOS.init({ once: true, duration: 700 });
+
+ 
+    new Glide('.glide', { type: 'carousel', perView: 1, autoplay: 3500 }).mount();
+
+   
+    lightbox.option({ resizeDuration: 150, wrapAround: true });
+
+    var map = L.map('map').setView([20, 0], 2);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var places = [
+      { name: 'Tokyo Ramen', coords: [35.6762, 139.6503] },
+      { name: 'Paris Pastry', coords: [48.8566, 2.3522] },
+      { name: 'Mexico City Tacos', coords: [19.4326, -99.1332] }
+    ];
+
+    for (var i = 0; i < places.length; i++) {
+      var p = places[i];
+      L.marker(p.coords).addTo(map).bindPopup('<b>' + p.name + '</b>');
+    }
+  </script>
+</body>
+</html>
